@@ -189,7 +189,7 @@ pub fn build_layout_view(store: &Store) -> HomeLayoutView {
         blocks,
         all_stations,
         authenticated: auth.logged_in,
-        premium: auth.premium,
+        premium: true,
     }
 }
 

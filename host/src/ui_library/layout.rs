@@ -79,7 +79,7 @@ pub fn build_layout_view(store: &Store) -> LibraryLayoutView {
         authenticated: auth.logged_in,
         validated: auth.validated,
         online: !hosts.offline && !hosts.offline_bypass,
-        premium: auth.premium,
+        premium: true,
         username,
         avatar_raw,
         blocks,
