@@ -3,14 +3,11 @@ import { QrLinkSheet } from '../../auth';
 import { rpc, useSlice } from '../../core';
 import { useT } from '../../i18n';
 import { StyledNick } from '../../nick/StyledNick';
-import { openStar } from '../../star';
-import { Avatar, PaletteIcon, SmartphoneIcon, StarIcon, UserIcon } from '../../ui';
+import { Avatar, SmartphoneIcon, UserIcon } from '../../ui';
 import {
   SettingsBlock,
   SettingsButton,
   SettingsCard,
-  SettingsChip,
-  SettingsRow,
 } from '../primitives';
 import { ProfileEditModal } from './ProfileEditModal';
 import { ProvidersCard } from './ProvidersCard';
@@ -44,48 +41,6 @@ const ProfileBlock = memo(function ProfileBlock({ onEdit }: { onEdit: () => void
         <SettingsButton label={t('accEditBtn')} onClick={onEdit} />
       </div>
     </SettingsBlock>
-  );
-});
-
-const StarStatusRow = memo(function StarStatusRow() {
-  const t = useT();
-  const isPremium = useSlice('auth.session', (s) => s?.premium ?? false);
-  const subPremium = useSlice('pay.subscription', (s) => s?.premium ?? false);
-  const active = isPremium || subPremium;
-
-  return (
-    <SettingsRow
-      title={
-        <span className="set-inline-row">
-          <StarIcon size={15} filled={active} />
-          <span>{t('stStarStatus')}</span>
-        </span>
-      }
-    >
-      <div className="set-inline-row">
-        <SettingsChip tone={active ? 'ok' : undefined}>
-          {active ? t('stStarActive') : 'Free'}
-        </SettingsChip>
-        <SettingsButton label={t('open')} onClick={() => openStar()} />
-      </div>
-    </SettingsRow>
-  );
-});
-
-const ProfileStyleRow = memo(function ProfileStyleRow() {
-  const t = useT();
-  return (
-    <SettingsRow
-      title={
-        <span className="set-inline-row">
-          <PaletteIcon size={15} />
-          <span>{t('styleAccountRowTitle')}</span>
-        </span>
-      }
-      desc={t('styleAccountRowDesc')}
-    >
-      <SettingsButton label={t('open')} onClick={() => openStar({ tab: 'style' })} />
-    </SettingsRow>
   );
 });
 
