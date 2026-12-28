@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+﻿use std::collections::HashMap;
 
 use sc_api::{Api, Call};
 use sc_app::{App, Builder};
@@ -29,28 +29,15 @@ fn client_err(err: ClientError) -> RpcError {
     RpcError::internal(msg)
 }
 
-async fn shop_load(app: App, _: ()) -> Result<TagShopPayload, RpcError> {
-    app.state::<Pay>()
-        .client()
-        .tag_shop()
-        .await
-        .map_err(client_err)
+async fn shop_load(_app: App, _: ()) -> Result<TagShopPayload, RpcError> {
+    Err(RpcError::internal("star/pay disabled in this build".to_owned()))
 }
 
 async fn custom_submit(
-    app: App,
-    args: CustomTagSubmitArgs,
+    _app: App,
+    _args: CustomTagSubmitArgs,
 ) -> Result<ShopCustomTagSubmission, RpcError> {
-    let body = SubmitCustomTagBody {
-        label: args.label,
-        gradient: args.gradient,
-        style: args.style,
-    };
-    app.state::<Pay>()
-        .client()
-        .submit_custom_tag(&args.id, &body)
-        .await
-        .map_err(client_err)
+    Err(RpcError::internal("star/pay disabled in this build".to_owned()))
 }
 
 async fn refresh_me(app: App, _: ()) -> Result<(), RpcError> {

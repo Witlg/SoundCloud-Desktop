@@ -16,7 +16,7 @@ pub use crate::modules_handles::Handles;
 use crate::playback::{self, Playback};
 use crate::setup::Setup;
 use crate::ui_star::ColdRefLink;
-use crate::{boot, diag, import, integrations, network, pay, pins, tray, voice};
+use crate::{boot, diag, import, integrations, network, pins, tray, voice};
 
 const STATE_DIR: &str = "state";
 
@@ -128,17 +128,8 @@ pub fn register(
             keychain: keychain.clone(),
         },
     )?;
-    tasks.push(pay::register(
-        app,
-        pay::Wiring {
-            setup: setup.pay,
-            device_id: net.device_id,
-            net: net.net.clone(),
-            auth: net.auth.clone(),
-            api: net.api.clone(),
-            notifier: notifier.clone(),
-        },
-    ));
+    // STAR/pay disabled in this fork: no remote pay server, everything unlocked.
+    let _ = setup.pay;
     let mobile_sync = crate::mobile_sync::register(
         app,
         crate::mobile_sync::Wiring {

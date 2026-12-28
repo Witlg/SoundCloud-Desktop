@@ -5,7 +5,7 @@ use sc_cache::Cache;
 use sc_import::Import;
 use sc_library::Library;
 use sc_net::Net;
-use sc_pay::Pay;
+// STAR/pay disabled in this fork.
 use sc_player::Player;
 use sc_rooms::Rooms;
 use sc_settings::SettingsHandle;
@@ -119,10 +119,7 @@ impl Host {
             }
             NativeMenuAction::CancelSleep => app.state::<Player>().sleep_cancel(),
             NativeMenuAction::OpenStar => {
-                let pay = app.state::<Pay>().clone();
-                rt.spawn(async move {
-                    pay.open_page(None, None, None).await;
-                });
+                // STAR/pay disabled in this fork.
                 self.tray.show_window();
                 self.tray.hide_menu();
             }

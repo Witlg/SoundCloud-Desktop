@@ -130,8 +130,7 @@ export const AccountSection = memo(function AccountSection() {
       <ProfileBlock onEdit={openEdit} />
       <SoundCloudCard />
       <ProvidersCard />
-      <StarStatusRow />
-      <ProfileStyleRow />
+      {/* STAR removed in this fork: premium features are unlocked by default. */}
       <SettingsBlock>
         <div className="set-inline-row" style={{ justifyContent: 'space-between' }}>
           <SettingsButton

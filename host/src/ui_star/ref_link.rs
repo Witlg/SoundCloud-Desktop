@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use sc_app::App;
 use sc_auth::Auth;
 use sc_link::{LinkIntent, OPEN_EVENT as LINK_OPEN_EVENT};
-use sc_pay::Pay;
+// STAR/pay disabled in this fork.
 use tokio::sync::broadcast::error::RecvError;
 use tokio::task::AbortHandle;
 
@@ -47,10 +47,6 @@ pub(crate) fn bind(app: &App) -> AbortHandle {
     .abort_handle()
 }
 
-fn handle_ref_intent(app: &App, slug: String, choice: Option<String>) {
-    app.state::<Pay>().handle_ref_link(slug, choice);
-    if app.state::<Auth>().logged_in() {
-        app.state::<VoiceUiController>()
-            .navigate_from_host(app, "/star".to_owned(), None);
-    }
+fn handle_ref_intent(_app: &App, _slug: String, _choice: Option<String>) {
+    // STAR/pay disabled in this fork.
 }
